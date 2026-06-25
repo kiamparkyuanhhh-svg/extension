@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  popup.html
+  ----------
+  Runs in the "popup" context: a small, isolated HTML document Chrome opens
+  when the user clicks the toolbar icon. It has DOM access and can use
+  chrome.* extension APIs, but it closes (and its JS state is destroyed)
+  the moment the user clicks away — which is why everything meaningful gets
+  written to chrome.storage rather than kept only in memory.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quick Notes</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="note" id="note-card">
+
+    <!-- "Washi tape" tag: shows which site this note belongs to -->
+    <div class="tag" id="site-tag">
+      <span class="tag-dot" id="status-dot" aria-hidden="true"></span>
+      <span class="tag-text" id="site-domain">loading…</span>
+    </div>
+
+    <header class="note-header">
+      <h1>Quick Notes</h1>
+      <span class="status" id="status-label" role="status" aria-live="polite"></span>
+    </header>
+
+    <textarea
+      id="note-text"
+      class="note-body"
+      placeholder="Write something about this page… it'll be here next time you visit."
+      maxlength="2000"
+      spellcheck="true"
+    ></textarea>
+
+    <footer class="note-footer">
+      <span class="char-count" id="char-count">0 / 2000</span>
+      <div class="actions">
+        <button id="clear-btn" class="btn btn-ghost" type="button">Clear</button>
+        <button id="save-btn" class="btn btn-primary" type="button">Save note</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

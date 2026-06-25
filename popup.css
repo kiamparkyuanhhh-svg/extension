@@ -1,0 +1,245 @@
+/*
+  popup.css
+  ---------
+  Visual identity: a single sticky note, slightly askew, taped to the
+  current page. The folded corner (top right) and the "washi tape" site
+  tag (top left) are the two signature details — everything else stays
+  quiet so those read clearly in a 340px popup.
+*/
+
+:root {
+  /* Color */
+  --paper: #f2efe4;       /* note background */
+  --paper-fold: #d2c7a5;  /* folded-corner shade */
+  --paper-line: #e3ddc9;  /* faint ruled lines */
+  --ink: #2a2620;         /* primary text */
+  --ink-soft: #6b6354;    /* secondary text */
+  --accent: #4f7965;      /* moss green — saved state, primary action */
+  --accent-soft: #dce8df; /* pale moss, hover/active backgrounds */
+  --tape: #cfe0d6;        /* washi tape strip */
+  --tape-ink: #355245;
+
+  /* Type */
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 340px;
+  background: #ffffff;
+  font-family: var(--font-body);
+  color: var(--ink);
+  /* Generous padding so the rotated note never clips against the popup edge */
+  padding: 18px 14px 16px;
+}
+
+.note {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(42, 38, 32, 0.18);
+  border-radius: 3px;
+  padding: 16px 16px 12px;
+  /* The one structural risk: a very slight tilt, like a note someone
+     actually stuck on a monitor rather than a perfectly placed UI card. */
+  transform: rotate(-0.6deg);
+  box-shadow: 0 10px 22px -10px rgba(42, 38, 32, 0.35);
+}
+
+/* Folded corner, top-right — drawn as a layered triangle so it has a
+   visible fold line, not just a flat clip. */
+.note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, var(--paper) 50%, var(--paper-fold) 50%);
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  border-bottom: 1px solid rgba(42, 38, 32, 0.25);
+  border-left: 1px solid rgba(42, 38, 32, 0.18);
+}
+
+/* Washi-tape site tag, tilted the opposite way from the note for a
+   "actually taped down" feel */
+.tag {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  transform: rotate(1.5deg);
+  background: var(--tape);
+  color: var(--tape-ink);
+  padding: 4px 10px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 4px rgba(42, 38, 32, 0.18);
+  max-width: 75%;
+}
+
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  flex: none;
+  transition: background-color 0.2s ease;
+}
+
+.tag-dot.has-note {
+  background: var(--accent);
+}
+
+.tag-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-header {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.status {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.status.visible {
+  opacity: 1;
+}
+
+.note-body {
+  display: block;
+  width: 100%;
+  height: 130px;
+  margin-top: 10px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 22px,
+    var(--paper-line) 23px
+  );
+  background-position: 0 4px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 23px;
+  color: var(--ink);
+  padding: 4px 2px 0;
+}
+
+.note-body::placeholder {
+  color: var(--ink-soft);
+}
+
+.note-body:disabled {
+  color: var(--ink-soft);
+  background-image: none;
+}
+
+/* Visible focus ring on the writing area itself, since the textarea has
+   no border to rely on */
+.note-body:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.note-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.char-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: rgba(42, 38, 32, 0.2);
+}
+
+.btn-ghost:hover {
+  background: rgba(42, 38, 32, 0.06);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #436b59;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status,
+  .tag-dot,
+  .btn {
+    transition: none;
+  }
+}
